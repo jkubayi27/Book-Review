@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Book Nook | Your library</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Book Nook</a>
+      <nav aria-label="Main navigation">
+        <a class="button button-outline" href="/add-book">Add a book</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="intro">
+        <p class="eyebrow">A little space for great stories</p>
+        <h1>Your reading shelf</h1>
+        <p class="intro-copy">Keep your favorite books together and find your next read.</p>
+      </section>
+
+      <section class="library" aria-labelledby="library-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2 id="library-heading">Books on the shelf</h2>
+          </div>
+          <span class="book-count"><%= typeof books !== 'undefined' ? books.length : 0 %> books</span>
+        </div>
+        <div class="empty-state">
+          <h3>Your shelf is waiting</h3>
+          <p>Add a book to start building your collection.</p>
+          <a class="button" href="/add-book">Add your first book</a>
+        </div>
+
+        <% if (typeof books !== 'undefined' && books.length > 0) { %>
+          <div class="book-grid">
+            <% books.forEach((book) => { %>
+              <article class="book-card">
+                <div class="cover-frame">
+                  <img
+                    class="book-cover"
+                    src="<%= book.coverimage %>"
+                    alt="Cover of <%= book.title %>"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="book-details">
+                  <h3><%= book.title %></h3>
+                  <p class="book-description"><%= book.description %></p>
+                  <% if (book.isbn) { %>
+                    <p class="book-isbn">ISBN <%= book.isbn %></p>
+                  <% } %>
+                </div>
+              </article>
+            <% }); %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>
