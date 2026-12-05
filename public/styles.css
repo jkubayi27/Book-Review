@@ -132,6 +132,12 @@ h2 {
   transition: border-color 160ms ease, transform 160ms ease;
 }
 
+.book-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
 .book-card:hover {
   transform: translateY(-3px);
   border-color: #687b91;
@@ -173,6 +179,35 @@ h2 {
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+}
+
+.book-detail {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.book-detail .cover-frame {
+  min-height: 320px;
+}
+
+.book-detail .book-cover {
+  height: auto;
+  max-height: 380px;
+}
+
+.book-detail .book-details {
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.book-description-full {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  white-space: pre-line;
 }
 
 .book-isbn {
@@ -321,5 +356,13 @@ h2 {
   .section-heading {
     align-items: start;
     flex-direction: column;
+  }
+
+  .book-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .book-detail .cover-frame {
+    min-height: 260px;
   }
 }

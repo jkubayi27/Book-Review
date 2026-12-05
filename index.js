@@ -27,6 +27,15 @@ app.get('/',async (req,res) => {
     res.render('index.ejs',{books : books})
 });
 
+app.get('/books/:id', async (req,res) => {
+  const result = await db.query('SELECT * FROM books WHERE id = $1', [req.params.id]);
+  const book = result.rows[0];
+  if (!book) {
+    return res.sendStatus(404);
+  }
+  res.render('book.ejs', { book });
+});
+
 app.get('/add-book',(req,res) => {
   res.render('add-book.ejs')
 });

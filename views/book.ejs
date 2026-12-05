@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title><%= book.title %> | Book Nook</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Book Nook</a>
+      <nav aria-label="Main navigation">
+        <a class="button button-outline" href="/">Back to library</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <article class="book-detail">
+        <div class="cover-frame">
+          <img class="book-cover" src="<%= book.coverimage %>" alt="Cover of <%= book.title %>">
+        </div>
+        <div class="book-details">
+          <p class="eyebrow">Book details</p>
+          <h1><%= book.title %></h1>
+          <p class="book-description-full"><%= book.description %></p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

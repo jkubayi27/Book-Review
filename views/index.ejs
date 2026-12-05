@@ -40,21 +40,23 @@
           <div class="book-grid">
             <% books.forEach((book) => { %>
               <article class="book-card">
-                <div class="cover-frame">
-                  <img
-                    class="book-cover"
-                    src="<%= book.coverimage %>"
-                    alt="Cover of <%= book.title %>"
-                    loading="lazy"
-                  >
-                </div>
-                <div class="book-details">
-                  <h3><%= book.title %></h3>
-                  <p class="book-description"><%= book.description %></p>
-                  <% if (book.isbn) { %>
-                    <p class="book-isbn">ISBN <%= book.isbn %></p>
-                  <% } %>
-                </div>
+                <a class="book-card-link" href="/books/<%= book.id %>">
+                  <div class="cover-frame">
+                    <img
+                      class="book-cover"
+                      src="<%= book.coverimage %>"
+                      alt="Cover of <%= book.title %>"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="book-details">
+                    <h3><%= book.title %></h3>
+                    <p class="book-description"><%= book.description %></p>
+                    <% if (book.isbn) { %>
+                      <p class="book-isbn">ISBN <%= book.isbn %></p>
+                    <% } %>
+                  </div>
+                </a>
               </article>
             <% }); %>
           </div>
