@@ -1,18 +1,14 @@
 import express from 'express'
 import bodyParser from 'body-parser';
-import PG from 'pg'
+import PG from 'pg';
+import 'dotenv/config'
 
 const app = express();
 const port = 3000;
 
-const db = new PG.Client({
-  user: "postgres",
-  host: "localhost",
-  database: "booksProject",
-  password: "admin",
-  port: 5432,
-});
-db.connect();
+const db = new PG.Pool({
+  connectionString: process.env.CONNECTION_STRING
+})
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
@@ -28,7 +24,6 @@ async function getBooks() {
 app.get('/',async (req,res) => {
     let result = await getBooks()
     let books = result.rows;
-    console.log(books)
     res.render('index.ejs',{books : books})
 });
 
