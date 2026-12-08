@@ -23,6 +23,9 @@
         <div class="book-details">
           <p class="eyebrow">Book details</p>
           <h1><%= book.title %></h1>
+          <% if (book.rating !== undefined && book.rating !== null) { %>
+            <p class="book-rating">Rating: <strong><%= book.rating %>/5</strong></p>
+          <% } %>
           <p class="book-description-full"><%= book.description %></p>
         </div>
       </article>

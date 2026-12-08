@@ -210,6 +210,10 @@ h2 {
   white-space: pre-line;
 }
 
+.book-rating {
+  color: var(--accent);
+}
+
 .book-isbn {
   margin-bottom: 0;
   font-size: 0.75rem;
@@ -296,7 +300,8 @@ h2 {
 }
 
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
   width: 100%;
   padding: 0.8rem 0.9rem;
   border: 1px solid var(--border);
@@ -313,7 +318,8 @@ h2 {
 }
 
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(196, 240, 107, 0.14);
 }
