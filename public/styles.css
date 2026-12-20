@@ -276,6 +276,10 @@ h2 {
   max-width: 760px;
 }
 
+.login-page {
+  max-width: 520px;
+}
+
 .form-page .intro {
   margin-bottom: 2.5rem;
 }

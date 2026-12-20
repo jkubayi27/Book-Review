@@ -20,6 +20,14 @@ router.get('/add-book', (req, res) => {
   res.render('add-book.ejs');
 });
 
+router.get('/login', (req, res) => {
+  res.render('login.ejs');
+});
+
+router.get('/register', (req, res) => {
+  res.render('register.ejs');
+});
+
 router.post('/add-book', async (req, res) => {
   const { title, description, isbn } = req.body;
   await addBook(title, description, isbn);
